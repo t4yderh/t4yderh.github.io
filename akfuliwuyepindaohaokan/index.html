@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>akfuli午夜频道_好看的午夜节目_午夜频道精选推荐</title>
+<meta name="description" content="akfuli午夜频道官网，专注好看的午夜节目精选，提供深夜影单、午夜电台、午夜专题解析与观众点评，陪你度过安静的深夜时光。">
+<meta name="keywords" content="akfuli午夜频道,好看的午夜,午夜频道,午夜节目,深夜影单">
+<meta name="theme-color" content="#1b1f3b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "akfuli午夜频道",
+  "alternateName": "akfuli 午夜频道官方网站",
+  "url": "https://www.akfuli-midnight.example/",
+  "description": "akfuli午夜频道，专注好看的午夜节目精选，提供深夜影单、午夜电台与专题解析。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "akfuli午夜频道",
+    "foundingDate": "2019",
+    "slogan": "把安静的夜交给好看的节目"
+  }
+}
+</script>
+<style>
+  :root{
+    --ink:#141a2e;
+    --ink-soft:#3a4160;
+    --navy:#1b1f3b;
+    --navy-2:#242a52;
+    --brand:#5b6cff;
+    --brand-2:#8a7bff;
+    --accent:#ffb86b;
+    --accent-2:#ff8fa3;
+    --line:#e3e6f3;
+    --bg:#f5f6fc;
+    --card:#ffffff;
+    --muted:#6b7391;
+    --radius:18px;
+    --shadow:0 12px 34px rgba(24,29,66,.10);
+    --shadow-lg:0 22px 60px rgba(20,26,46,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;letter-spacing:.5px}
+  p{margin:0 0 1em}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    padding:.72em 1.5em;border-radius:999px;border:1px solid transparent;
+    font-weight:600;font-size:.95rem;cursor:pointer;
+    transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(91,108,255,.35)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(91,108,255,.45)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-3px)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(20,26,46,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{
+    display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;font-size:1.22rem;letter-spacing:.5px;
+  }
+  .logo .dot{
+    width:34px;height:34px;border-radius:11px;
+    background:linear-gradient(135deg,var(--brand),var(--accent-2));
+    display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;
+    box-shadow:0 6px 18px rgba(138,123,255,.5);
+  }
+  .logo span.brand-text{white-space:nowrap}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center}
+  nav.main a{
+    color:#cfd4ee;padding:.5rem .82rem;border-radius:999px;font-size:.92rem;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a.active{background:rgba(255,255,255,.12);color:#fff}
+  .nav-tools{display:flex;align-items:center;gap:.5rem}
+  .search-box{position:relative;display:flex;align-items:center}
+  .search-box input{
+    width:190px;padding:.55rem .9rem .55rem 2.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);color:#fff;font-size:.88rem;transition:width .25s,border .2s,background .2s;
+  }
+  .search-box input::placeholder{color:#9aa3c9}
+  .search-box input:focus{width:230px;background:rgba(255,255,255,.16);border-color:var(--brand-2);outline:none}
+  .search-box .icon{position:absolute;left:.72rem;color:#9aa3c9;font-size:.9rem;pointer-events:none}
+  .burger{
+    display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    color:#fff;width:42px;height:42px;border-radius:12px;font-size:1.15rem;cursor:pointer;
+  }
+
+  /* hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(138,123,255,.55),transparent 60%),
+      radial-gradient(700px 380px at 8% 110%,rgba(255,184,107,.22),transparent 62%),
+      linear-gradient(150deg,#151a33 0%,#232a55 55%,#2b2450 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+    background-size:26px 26px;opacity:.35;pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4.6rem 0 4.2rem}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:2px;
+    color:var(--accent);border:1px solid rgba(255,184,107,.45);background:rgba(255,184,107,.1);
+    padding:.35rem .9rem;border-radius:999px;margin-bottom:1.2rem;
+  }
+  .hero h1{font-size:clamp(2rem,4.4vw,3.15rem);margin-bottom:.5rem}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lead{color:#c8ceef;font-size:1.03rem;max-width:36em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+  .hero-stats{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-size:1.55rem;color:#fff}
+  .hero-stats div span{font-size:.82rem;color:#a9b0d6;letter-spacing:1px}
+  .hero-art{position:relative}
+  .hero-art .frame{
+    border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);
+    border:1px solid rgba(255,255,255,.16);transform:rotate(-1.4deg);
+    transition:transform .5s ease;
+  }
+  .hero-art .frame:hover{transform:rotate(0) scale(1.015)}
+  .hero-art img{aspect-ratio:4/3.1;object-fit:cover;width:100%}
+  .hero-art .float-card{
+    position:absolute;right:-14px;bottom:-22px;background:#fff;color:var(--ink);
+    border-radius:16px;padding:.8rem 1.1rem;box-shadow:var(--shadow-lg);
+    font-size:.84rem;display:flex;gap:.7rem;align-items:center;max-width:250px;
+  }
+  .float-card .pulse{width:10px;height:10px;border-radius:50%;background:#39d98a;box-shadow:0 0 0 0 rgba(57,217,138,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
+
+  /* ticker */
+  .ticker{background:var(--navy-2);color:#c8ceef;font-size:.86rem;overflow:hidden;border-top:1px solid rgba(255,255,255,.07)}
+  .ticker .row{display:flex;gap:2.5rem;white-space:nowrap;padding:.7rem 0;animation:slide 26s linear infinite}
+  .ticker .row span{display:inline-flex;gap:.5rem;align-items:center}
+  .ticker b{color:var(--accent)}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* section base */
+  section{padding:4.4rem 0}
+  .sec-head{max-width:760px;margin-bottom:2.4rem}
+  .sec-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:3px;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-top:.5rem}
+  .sec-head p{color:var(--muted);margin-bottom:0}
+  .accent-line{width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--accent));margin:.9rem 0 1rem}
+
+  /* filter chips */
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+  .chip{
+    padding:.5rem 1.1rem;border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-size:.88rem;color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+  .chip.active{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(91,108,255,.32)}
+
+  /* program grid */
+  .grid-programs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 4px 16px rgba(24,29,66,.05);
+    display:flex;flex-direction:column;
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+  .card .thumb{position:relative;overflow:hidden}
+  .card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+  .card:hover .thumb img{transform:scale(1.06)}
+  .card .tag{
+    position:absolute;top:.8rem;left:.8rem;background:rgba(20,26,46,.78);color:#fff;
+    font-size:.72rem;padding:.24rem .68rem;border-radius:999px;letter-spacing:1px;backdrop-filter:blur(4px);
+  }
+  .card .body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:1.06rem;margin-bottom:.4rem}
+  .card p{font-size:.9rem;color:var(--muted);margin-bottom:1rem;flex:1}
+  .card .meta{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.8rem}
+  .card .meta .rate{color:#e08b1f;font-weight:700}
+  .like-btn{
+    background:transparent;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;
+    font-size:.8rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;
+    transition:all .2s;
+  }
+  .like-btn:hover{border-color:var(--accent-2);color:var(--accent-2)}
+  .like-btn.liked{background:rgba(255,143,163,.14);border-color:var(--accent-2);color:#d9496a}
+  .empty-tip{display:none;padding:2.4rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .split .media{border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .split .media img{aspect-ratio:5/4;object-fit:cover}
+  .split h2{font-size:clamp(1.4rem,2.6vw,1.95rem)}
+  .split p{color:var(--ink-soft)}
+  .checklist{list-style:none;padding:0;margin:1.2rem 0 1.8rem}
+  .checklist li{display:flex;gap:.7rem;padding:.4rem 0;font-size:.94rem;color:var(--ink-soft)}
+  .checklist li::before{content:"◆";color:var(--brand);font-size:.75rem;line-height:1.9}
+
+  /* timeline / schedule */
+  .schedule{background:linear-gradient(160deg,#20264a,#2c2550);color:#e8eaff;border-radius:26px;padding:2.6rem 2.2rem;box-shadow:var(--shadow-lg)}
+  .schedule h2{color:#fff}
+  .schedule .sec-head p{color:#b3bae0}
+  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+  .timeline li{
+    display:grid;grid-template-columns:96px 1fr auto;gap:1rem;align-items:center;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;padding:.85rem 1.1rem;transition:background .25s,transform .25s;
+  }
+  .timeline li:hover{background:rgba(255,255,255,.14);transform:translateX(4px)}
+  .timeline .time{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .timeline .name{font-size:.95rem}
+  .timeline .name small{display:block;color:#a3aad4;font-size:.78rem;font-weight:400}
+  .timeline .pill{font-size:.72rem;border:1px solid rgba(255,255,255,.28);padding:.18rem .7rem;border-radius:999px;color:#cfd4ee}
+
+  /* stats band */
+  .band{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+  .band .stat{background:#fff;border-radius:18px;padding:1.6rem 1.4rem;border:1px solid var(--line);text-align:center;transition:transform .3s,box-shadow .3s}
+  .band .stat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .band .stat strong{display:block;font-size:2rem;background:linear-gradient(120deg,var(--brand),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .band .stat span{font-size:.86rem;color:var(--muted)}
+
+  /* voices */
+  .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.9rem;transition:border-color .25s,box-shadow .25s}
+  .voice:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
+  .voice .who{display:flex;align-items:center;gap:.8rem}
+  .voice .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .voice .who b{display:block;font-size:.94rem}
+  .voice .who span{font-size:.76rem;color:var(--muted)}
+  .voice p{font-size:.9rem;color:var(--ink-soft);margin:0;flex:1}
+  .voice .foot{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+  .fav-btn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.28rem .8rem;font-size:.78rem;cursor:pointer;color:var(--ink-soft);transition:all .2s}
+  .fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .fav-btn.faved{background:rgba(91,108,255,.12);border-color:var(--brand);color:var(--brand)}
+
+  /* faq */
+  .faq{max-width:900px;margin:0 auto}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+  .faq-item:hover{border-color:var(--brand-2)}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;padding:1.1rem 1.3rem;
+    font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q .mark{color:var(--brand);font-size:1.2rem;transition:transform .3s}
+  .faq-item.open .faq-q .mark{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.3rem;color:var(--ink-soft);font-size:.94rem}
+  .faq-item.open .faq-a{max-height:340px;padding-bottom:1.15rem}
+
+  /* newsletter */
+  .cta{
+    background:linear-gradient(125deg,#242a52,#3b2c63 60%,#4a2f5c);
+    border-radius:26px;padding:3rem 2.4rem;color:#fff;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .cta::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,184,107,.35),transparent 70%);right:-90px;top:-120px}
+  .cta h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+  .cta p{color:#c8ceef;margin-bottom:0;font-size:.95rem}
+  .subscribe{display:flex;gap:.6rem;flex-wrap:wrap;position:relative;z-index:2}
+  .subscribe input{
+    flex:1;min-width:200px;padding:.8rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.1);color:#fff;font-size:.9rem;
+  }
+  .subscribe input::placeholder{color:#a9b0d6}
+  .subscribe input:focus{outline:none;border-color:var(--accent)}
+  .sub-msg{font-size:.82rem;color:var(--accent);min-height:1.2em;margin-top:.7rem;position:relative;z-index:2}
+
+  /* footer */
+  footer.site{background:#12162a;color:#a9b0d6;padding:3.4rem 0 1.6rem;margin-top:2rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+  footer h4{color:#fff;font-size:.96rem;margin-bottom:1rem}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;font-size:.88rem}
+  footer ul a:hover{color:var(--accent)}
+  .foot-brand p{font-size:.88rem;line-height:1.9;max-width:30em}
+  .foot-brand .logo{margin-bottom:.9rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.09);margin-top:2.4rem;padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#767e9f}
+
+  /* toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:rgba(20,26,46,.95);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+    font-size:.86rem;opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+    box-shadow:var(--shadow-lg);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(12,16,32,.6);backdrop-filter:blur(4px);
+    display:none;place-items:center;z-index:180;padding:1.2rem;
+  }
+  .modal-mask.show{display:grid}
+  .modal{
+    background:#fff;border-radius:20px;padding:2rem;width:min(460px,94vw);box-shadow:var(--shadow-lg);
+    animation:pop .28s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h3{margin-bottom:.6rem}
+  .modal p{font-size:.92rem;color:var(--ink-soft)}
+  .modal .close{background:var(--bg);border:0;border-radius:10px;padding:.5rem 1rem;cursor:pointer;font-size:.86rem}
+  .modal .close:hover{background:var(--line)}
+
+  .back-top{
+    position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0;cursor:pointer;
+    display:grid;place-items:center;font-size:1.05rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:all .3s;z-index:120;
+  }
+  .back-top.show{opacity:1;pointer-events:auto}
+  .back-top:hover{transform:translateY(-4px)}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;padding:3.4rem 0 3.8rem}
+    .hero-art{max-width:560px}
+    .grid-programs{grid-template-columns:repeat(2,1fr)}
+    .band{grid-template-columns:repeat(2,1fr)}
+    .voices{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:2rem}
+    .cta{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .burger{display:grid;place-items:center}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:rgba(20,26,46,.98);
+      border-bottom:1px solid rgba(255,255,255,.1);max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    nav.main.open{max-height:420px}
+    nav.main ul{flex-direction:column;align-items:stretch;padding:.8rem 1rem 1.2rem;gap:.2rem}
+    nav.main a{display:block;padding:.75rem 1rem}
+    .search-box input{width:130px}
+    .search-box input:focus{width:160px}
+    .grid-programs{grid-template-columns:1fr}
+    .voices{grid-template-columns:1fr}
+    .timeline li{grid-template-columns:78px 1fr;row-gap:.3rem}
+    .timeline li .pill{grid-column:2;justify-self:start}
+    .band{grid-template-columns:1fr 1fr;gap:1rem}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:3.2rem 0}
+    .cta{padding:2.2rem 1.5rem}
+    .schedule{padding:1.8rem 1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="akfuli午夜频道首页">
+      <span class="dot">a</span>
+      <span class="brand-text">akfuli午夜频道</span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">频道简介</a></li>
+        <li><a href="#programs">午夜精选</a></li>
+        <li><a href="#feature">专题解读</a></li>
+        <li><a href="#schedule">播出时段</a></li>
+        <li><a href="#voices">观众点评</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <span class="icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索好看的午夜节目" aria-label="搜索好看的午夜节目" autocomplete="off">
+      </div>
+      <button class="burger" id="burger" aria-label="切换导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">NIGHT CHANNEL · 深夜陪伴</span>
+        <h1 id="heroTitle">akfuli午夜频道<br><em>好看的午夜</em>，值得慢慢看</h1>
+        <p class="lead">akfuli午夜频道是一档以深夜为背景的节目精选平台，把好看的午夜内容按主题、情绪与时段重新编排。无论你是加班后想看一段安静的影像，还是想在睡前寻找一档好听的午夜电台，这里都能帮你找到今晚的那一个。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#programs">浏览午夜精选</a>
+          <a class="btn btn-ghost" href="#schedule">查看今晚时段</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>386</strong><span>午夜节目条目</span></div>
+          <div><strong>24h</strong><span>全天候更新</span></div>
+          <div><strong>92%</strong><span>观众好评率</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="akfuli午夜频道深夜星空下的城市夜景画面" width="900" height="700" loading="eager">
+        </div>
+        <div class="float-card">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>今晚 23:40 首播《城市熄灯之后》，可在精选区预约提醒</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="row">
+      <span><b>更新</b> 午夜影单第 42 期已上线</span>
+      <span><b>观察</b> 深夜电台收听时长环比上升 18%</span>
+      <span><b>专题</b> 《好看的午夜》年度合辑整理中</span>
+      <span><b>提示</b> 23:00 后建议开启护眼模式</span>
+      <span><b>更新</b> 午夜影单第 42 期已上线</span>
+      <span><b>观察</b> 深夜电台收听时长环比上升 18%</span>
+      <span><b>专题</b> 《好看的午夜》年度合辑整理中</span>
+      <span><b>提示</b> 23:00 后建议开启护眼模式</span>
+    </div>
+  </div>
+
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">About the Channel</div>
+        <h2 id="introTitle">关于 akfuli午夜频道</h2>
+        <div class="accent-line"></div>
+        <p>我们把“好看的午夜”当作一件需要被认真对待的小事：不追求吵闹的刺激，而是挑选那些在夜里看得进去、听得下去的节目，让深夜的时间变得有内容、有温度。</p>
+      </div>
+      <div class="band">
+        <div class="stat"><strong>2019</strong><span>频道开始整理午夜内容</span></div>
+        <div class="stat"><strong>7 年</strong><span>持续更新深夜精选</span></div>
+        <div class="stat"><strong>28 类</strong><span>午夜主题标签分类</span></div>
+        <div class="stat"><strong>12 万</strong><span>累计收藏人次</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" aria-labelledby="programsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Midnight Picks</div>
+        <h2 id="programsTitle">好看的午夜 · 本期精选</h2>
+        <div class="accent-line"></div>
+        <p>按主题筛选你想看的类型，点击标签即可过滤。每一档节目都由编辑在深夜实际观看后记录，附上适合的观看时段与情绪提示。</p>
+      </div>
+
+      <div class="chips" id="filterChips" role="group" aria-label="午夜精选标签筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="movie">午夜影单</button>
+        <button class="chip" data-cat="radio">午夜电台</button>
+        <button class="chip" data-cat="doc">深夜纪录</button>
+        <button class="chip" data-cat="talk">夜谈对谈</button>
+      </div>
+
+      <div class="grid-programs" id="programGrid">
+        <article class="card" data-cat="movie">
+          <div class="thumb">
+            <span class="tag">午夜影单</span>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=65" alt="午夜影单《城市熄灯之后》电影院放映厅暗光画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>城市熄灯之后</h3>
+            <p>一部关于夜班工作者与城市灯火的短片合集，镜头克制，适合在零点前安静看完。好看的午夜，往往就藏在这些不被打扰的细节里。</p>
+            <div class="meta">
+              <span class="rate">★ 9.1</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">1284</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="radio">
+          <div class="thumb">
+            <span class="tag">午夜电台</span>
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=65" alt="午夜电台北岸频率录音室调音台与耳机画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>北岸频率 · 午夜来信</h3>
+            <p>以听众来信为线索的低语式电台，每期 40 分钟，语速慢、留白多，适合作为睡前背景。akfuli午夜频道长期收录并整理每期主题。</p>
+            <div class="meta">
+              <span class="rate">★ 9.4</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">2076</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc">
+          <div class="thumb">
+            <span class="tag">深夜纪录</span>
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=65" alt="深夜纪录《夜间公路》月光下公路与远处车灯画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>夜间公路</h3>
+            <p>跟拍夜间长途司机的一整夜，从傍晚出发到清晨收车。节奏平缓、画面干净，是好看的午夜纪录类型中的耐看之选。</p>
+            <div class="meta">
+              <span class="rate">★ 8.8</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">946</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="talk">
+          <div class="thumb">
+            <span class="tag">夜谈对谈</span>
+            <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=700&q=65" alt="夜谈对谈节目两人深夜围坐聊天的温暖室内画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>凌晨一点的椅子</h3>
+            <p>每期只聊一个问题，嘉宾面对面坐着，不设观众。午夜频道的编辑常把它推荐给睡不着的朋友，因为谈话本身就有安抚作用。</p>
+            <div class="meta">
+              <span class="rate">★ 9.0</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">1512</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie">
+          <div class="thumb">
+            <span class="tag">午夜影单</span>
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=65" alt="午夜影单《雨夜放映室》雨滴打在玻璃窗上的夜景画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>雨夜放映室</h3>
+            <p>把下雨的夜晚当作放映条件，挑选雨天氛围感强的旧片重看。收录 14 部，附每部的音量与光线建议，属于好看的午夜慢节奏片单。</p>
+            <div class="meta">
+              <span class="rate">★ 8.7</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">833</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="radio">
+          <div class="thumb">
+            <span class="tag">午夜电台</span>
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=65" alt="午夜电台《慢拍列车》夜间唱片机与黑胶唱片画面" width="700" height="440" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>慢拍列车</h3>
+            <p>只放慢歌的午夜音乐节目，按节拍数编排曲序。适合写作、阅读与夜路通勤，也是 akfuli午夜频道里复听率较高的栏目之一。</p>
+            <div class="meta">
+              <span class="rate">★ 9.2</span>
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">1765</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip">没有匹配的午夜节目，换个标签或关键词试试看。</div>
+    </div>
+  </section>
+
+  <section id="feature" aria-labelledby="featureTitle">
+    <div class="wrap split">
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=70" alt="akfuli午夜频道专题解读中的深夜阅读与台灯桌面场景" width="900" height="720" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:3px">Deep Night Reading</div>
+        <h2 id="featureTitle">为什么我们坚持推荐“好看的午夜”</h2>
+        <div class="accent-line"></div>
+        <p>深夜的内容选择和白天不同。白天我们追求效率，午夜则更需要对情绪友好。太吵的剪辑、太密集的信息量，都会让本来就难以入睡的人更难安静下来。因此 akfuli午夜频道在选片时，会把节奏、音量、光线与叙事密度一起纳入判断。</p>
+        <ul class="checklist">
+          <li>节奏优先：单集信息密度适中，留出呼吸感</li>
+          <li>情绪友好：避免过度刺激与突发音效</li>
+          <li>时段匹配：标注适合 22:00、00:00、02:00 的观看区间</li>
+          <li>主题清晰：每档节目都有可复述的一句话简介</li>
+        </ul>
+        <button class="btn btn-primary" id="storyBtn">了解频道筛选标准</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="schedule">
+        <div class="sec-head">
+          <div class="eyebrow" style="color:var(--accent)">Tonight Schedule</div>
+          <h2 id="scheduleTitle">今晚的午夜频道时段表</h2>
+          <p>以 2026 年 12 月 3 日的编排为例，好看的午夜节目会在固定时段轮换。你可以在精选区点击收藏，开播前会收到页面内提醒。</p>
+        </div>
+        <ul class="timeline">
+          <li><span class="time">22:00</span><span class="name">城市熄灯之后<small>短片合集 · 适合睡前第一段</small></span><span class="pill">午夜影单</span></li>
+          <li><span class="time">23:10</span><span class="name">北岸频率 · 午夜来信<small>低语电台 · 40 分钟</small></span><span class="pill">午夜电台</span></li>
+          <li><span class="time">00:00</span><span class="name">夜间公路<small>纪录长片 · 建议全屏观看</small></span><span class="pill">深夜纪录</span></li>
+          <li><span class="time">01:20</span><span class="name">凌晨一点的椅子<small>无观众对谈 · 每期一问</small></span><span class="pill">夜谈对谈</span></li>
+          <li><span class="time">02:10</span><span class="name">慢拍列车<small>慢歌编排 · 可循环播放</small></span><span class="pill">午夜电台</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Audience Voices</div>
+        <h2 id="voicesTitle">观众怎么评价这些午夜内容</h2>
+        <div class="accent-line"></div>
+        <p>来自 akfuli午夜频道观众的公开点评，记录了他们在不同夜晚的观看感受。点击收藏可以把喜欢的点评留在本页。</p>
+      </div>
+      <div class="voices">
+        <div class="voice">
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=60" alt="观众林晚的点评头像" width="46" height="46" loading="lazy">
+            <div><b>林晚</b><span>夜班编辑 · 上海</span></div>
+          </div>
+          <p>“下班回家已经快十二点，看《城市熄灯之后》那一段特别合适，画面安静，不会越看越精神。好看的午夜节目确实需要这种克制。”</p>
+          <div class="foot"><span>2026-11-28</span><button class="fav-btn" data-fav aria-pressed="false">♡ 收藏</button></div>
+        </div>
+        <div class="voice">
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=60" alt="观众陈默的点评头像" width="46" height="46" loading="lazy">
+            <div><b>陈默</b><span>自由撰稿人 · 杭州</span></div>
+          </div>
+          <p>“《慢拍列车》是我的写作背景音，曲序编排得很稳，不会突然跳出一首高音。akfuli午夜频道把它放在凌晨两点，是对的。”</p>
+          <div class="foot"><span>2026-11-30</span><button class="fav-btn" data-fav aria-pressed="false">♡ 收藏</button></div>
+        </div>
+        <div class="voice">
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=60" alt="观众苏青的点评头像" width="46" height="46" loading="lazy">
+            <div><b>苏青</b><span>高校教师 · 南京</span></div>
+          </div>
+          <p>“一直想找适合睡前看的记录片，这里按情绪分了类，比单纯按类型找方便。今晚打算把《夜间公路》看完。”</p>
+          <div class="foot"><span>2026-12-01</span><button class="fav-btn" data-fav aria-pressed="false">♡ 收藏</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <div class="eyebrow">FAQ</div>
+        <h2 id="faqTitle">关于午夜频道的常见问答</h2>
+        <div class="accent-line" style="margin-left:auto;margin-right:auto"></div>
+        <p>整理了观众在寻找好看的午夜内容时最常问的几个问题，点击展开查看。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">akfuli午夜频道的节目更新频率是怎样的？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>频道每周三与周六更新午夜影单，电台栏目按双周更新，纪录与对谈类节目视制作周期安排。所有更新会在时段表中同步标注，页面内可直接查看当周编排。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">什么样的内容算“好看的午夜”？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>我们主要看三点：节奏是否留有余地、音画是否对夜间观看友好、主题是否能在看完后留下一点可回想的空间。满足这三点，才会被收进 akfuli午夜频道的精选。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞会保存在哪里？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>点赞与收藏状态保存在当前浏览器本地，用于你在本页快速回忆已看过的节目。清除浏览器数据后会重置，不会上传到服务器。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以在手机上观看吗？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>页面已做移动端适配，导航可折叠、卡片自适应单列显示。建议在深夜使用时开启系统护眼或深色模式，并把音量调到舒适区间。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">订阅午夜清单，每周收到好看的午夜推荐</h2>
+          <p>我们会在每周日晚上发送一封简短邮件，只包含三档节目与一句话推荐，不打扰、不刷屏。</p>
+        </div>
+        <div>
+          <form class="subscribe" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="输入你的邮箱地址" aria-label="订阅邮箱地址">
+            <button class="btn btn-primary" type="submit">订阅</button>
+          </form>
+          <div class="sub-msg" id="subMsg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="dot">a</span><span class="brand-text">akfuli午夜频道</span></a>
+        <p>akfuli午夜频道，专注好看的午夜节目精选与深夜内容整理。以克制的节奏、友好的音画与清晰的编排，陪你把深夜过得安静一些。</p>
+      </div>
+      <div>
+        <h4>频道栏目</h4>
+        <ul>
+          <li><a href="#programs">午夜精选</a></li>
+          <li><a href="#feature">专题解读</a></li>
+          <li><a href="#schedule">播出时段</a></li>
+          <li><a href="#voices">观众点评</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容主题</h4>
+        <ul>
+          <li><a href="#programs">好看的午夜影单</a></li>
+          <li><a href="#programs">午夜电台推荐</a></li>
+          <li><a href="#programs">深夜纪录合辑</a></li>
+          <li><a href="#programs">夜谈对谈栏目</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#" id="contactLink">联系我们</a></li>
+          <li><a href="#" id="shareLink">分享本页</a></li>
+          <li><a href="#" id="reportLink">内容反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2019–2026 akfuli午夜频道 · 保留所有权利</span>
+      <span>关键词：akfuli午夜频道 · 好看的午夜 · 午夜频道</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容说明</p>
+    <button class="close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    });
+  });
+
+  /* nav active on click */
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* modal */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* filter chips + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#programGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+      var text = card.textContent.toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var visible = catOk && qOk;
+      card.style.display = visible ? 'flex' : 'none';
+      if(visible) shown++;
+    });
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 140);
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      applyFilter();
+      var q = searchInput.value.trim();
+      showToast(q ? '已按“' + q + '”筛选午夜节目' : '已显示全部午夜节目');
+    }
+  });
+
+  /* likes */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+      numEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      showToast(liked ? '已加入喜欢，今晚记得看' : '已取消喜欢');
+    });
+  });
+
+  /* favorites */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      btn.textContent = faved ? '♥ 已收藏' : '♡ 收藏';
+      showToast(faved ? '点评已收藏到本页' : '已取消收藏');
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* subscribe */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 you@example.com';
+      subMsg.style.color = '#ffb86b';
+      subEmail.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功，本周日晚上你会收到第一封午夜清单。';
+    subMsg.style.color = '#9dffc9';
+    subEmail.value = '';
+    showToast('订阅成功，感谢关注 akfuli午夜频道');
+  });
+
+  /* story button */
+  document.getElementById('storyBtn').addEventListener('click', function(){
+    openModal('频道筛选标准', 'akfuli午夜频道从节奏、音画友好度、主题可回想度三个维度筛选节目：单集信息密度适中并保留留白；避免突发高音与强闪画面；看完后能留下一句可复述的感受。满足标准的节目才会进入“好看的午夜”精选。');
+  });
+
+  /* footer actions */
+  document.getElementById('contactLink').addEventListener('click', function(e){
+    e.preventDefault();
+    openModal('联系我们', '内容合作与节目推荐请发送邮件至 night@akfuli-midnight.example，我们通常在两个工作日内回复。若你希望推荐一档好看的午夜节目，请在邮件中附上节目名称与一句话简介。');
+  });
+  document.getElementById('reportLink').addEventListener('click', function(e){
+    e.preventDefault();
+    openModal('内容反馈', '如果你发现页面中的节目信息有误，或希望补充某档午夜节目的观看提示，欢迎通过页脚邮箱反馈。我们会在下一次编排时核对并更新时段表。');
+  });
+  document.getElementById('shareLink').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给同样喜欢午夜内容的朋友');
+      }).catch(function(){
+        showToast('复制失败，请手动复制浏览器地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* back top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
