@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>获利筹码底部长期不动指标公式_筹码锁定度计算_通达信获利盘源码</title>
+<meta name="description" content="获利筹码底部长期不动指标公式深度解析：通达信获利盘与筹码锁定度源码、参数调优、信号识别与实战复盘，帮助量化交易者识别底部长期不动筹码。">
+<meta name="keywords" content="获利筹码底部长期不动指标公式,筹码锁定度,获利盘比例,通达信指标源码">
+<meta name="author" content="获利筹码研究室">
+<meta property="og:title" content="获利筹码底部长期不动指标公式">
+<meta property="og:description" content="解析获利筹码底部长期不动指标公式的算法结构、源码写法与实战用法。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.chip-formula.example.cn/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "获利筹码底部长期不动指标公式",
+  "url": "https://www.chip-formula.example.cn/",
+  "description": "获利筹码底部长期不动指标公式的资料库，收录通达信源码、参数说明与复盘案例。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "获利筹码研究室",
+    "url": "https://www.chip-formula.example.cn/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f5fa8;
+  --brand-dark:#164678;
+  --brand-light:#e8f1fb;
+  --accent:#e08a2e;
+  --accent-light:#fdf1e2;
+  --ink:#1c2530;
+  --ink-soft:#4a5866;
+  --line:#d8e2ec;
+  --surface:#ffffff;
+  --bg:#f4f8fc;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,70,120,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .25vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:1rem;padding:.65rem 0;}
+.logo{
+  font-size:clamp(1rem,.85rem + .7vw,1.3rem);
+  font-weight:800;letter-spacing:.02em;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  flex:none;
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;}
+.nav a{
+  padding:.45rem .7rem;border-radius:10px;color:var(--ink-soft);
+  font-size:.93rem;font-weight:600;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.nav a[aria-current="true"]{color:var(--brand-dark);background:var(--brand-light);}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:10px;padding:.42rem .7rem;font-size:1rem;cursor:pointer;
+}
+@media (max-width:860px){
+  .nav-toggle{display:block;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.4rem 4vw .8rem;
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.72rem .6rem;border-bottom:1px solid #eef4fa;}
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(125deg,#123f6d 0%,#1f5fa8 55%,#2f7cc4 100%);
+  color:#fff;padding:clamp(2.6rem,5vw,4.6rem) 0 clamp(2.4rem,4vw,3.6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,138,46,.28),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);
+  align-items:center;position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(1.7rem,1.2rem + 2.2vw,2.75rem);
+  line-height:1.25;margin:0 0 .9rem;letter-spacing:.01em;
+}
+.hero p.lead{font-size:clamp(.98rem,.9rem + .4vw,1.12rem);color:#dfeaf8;margin:0 0 1.4rem;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;}
+.badge{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .75rem;border-radius:999px;font-size:.82rem;color:#eaf3ff;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+  border-radius:11px;padding:.72rem 1.25rem;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#22180a;}
+.btn-primary:hover{background:#f09a3c;transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,138,46,.35);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;
+  backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff;}
+.mini-chart{display:flex;align-items:flex-end;gap:.4rem;height:96px;}
+.mini-chart span{
+  flex:1;background:linear-gradient(180deg,#8fc4f5,#3d84c8);border-radius:4px 4px 0 0;
+  transition:height .5s ease;
+}
+.mini-chart span.hot{background:linear-gradient(180deg,#ffc978,#e08a2e);}
+.hero-card p.small{font-size:.8rem;color:#cfe0f4;margin:.7rem 0 0;}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* Section 通用 */
+section{padding:clamp(2.2rem,4vw,3.6rem) 0;}
+.section-head{max-width:760px;margin-bottom:1.6rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,1.1rem + 1vw,1.95rem);margin:0 0 .55rem;color:var(--brand-dark);
+  line-height:1.3;
+}
+.section-head p{margin:0;color:var(--ink-soft);}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  color:var(--accent);background:var(--accent-light);padding:.18rem .6rem;border-radius:6px;margin-bottom:.6rem;
+}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.4rem;box-shadow:var(--shadow);
+}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.1rem;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;}
+.card h3{font-size:1.05rem;margin:.2rem 0 .5rem;color:var(--brand-dark);}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+.card .k{font-size:.8rem;color:var(--accent);font-weight:800;letter-spacing:.08em;}
+.card:hover{transform:translateY(-4px);border-color:#b9d3ee;}
+.card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.card:hover{box-shadow:0 12px 26px rgba(22,70,120,.14);}
+
+/* 公式区 */
+.formula-box{
+  background:#0f2e4d;color:#e6f0fa;border-radius:var(--radius);
+  padding:1.1rem 1.2rem;font-family:"SFMono-Regular",Consolas,monospace;
+  font-size:clamp(.78rem,.72rem + .3vw,.9rem);line-height:1.85;overflow-x:auto;
+  border:1px solid #1c4a78;
+}
+.formula-box .cmt{color:#8fb6d9;}
+.formula-box .fn{color:#ffc978;}
+.formula-box .num{color:#9fe0a0;}
+.code-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem;}
+.btn-mini{
+  border:1px solid var(--line);background:var(--surface);color:var(--brand-dark);
+  border-radius:9px;padding:.42rem .85rem;font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn-mini:hover{background:var(--brand-light);border-color:#a8c6e6;}
+.btn-mini.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+.btn-mini.done{background:#2f8f5b;color:#fff;border-color:#2f8f5b;}
+
+/* 参数表 */
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.92rem;}
+th,td{padding:.72rem .8rem;text-align:left;border-bottom:1px solid var(--line);}
+th{background:#eaf2fb;color:var(--brand-dark);font-weight:800;white-space:nowrap;}
+tbody tr:hover{background:#f7fbff;}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.1rem;}
+.chip{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+  padding:.36rem .9rem;border-radius:999px;font-size:.86rem;font-weight:700;cursor:pointer;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:#a8c6e6;color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-input{
+  flex:1 1 200px;min-width:180px;padding:.52rem .85rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.92rem;color:var(--ink);background:var(--surface);
+}
+.search-input:focus{border-color:var(--brand);outline:3px solid #cfe3f8;}
+.filter-count{margin:0;color:var(--ink-soft);font-size:.85rem;}
+
+/* 案例卡 */
+.case-card{display:flex;flex-direction:column;gap:.55rem;}
+.case-card .thumb{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);}
+.case-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:auto;}
+.tag{font-size:.74rem;font-weight:800;color:var(--brand-dark);background:var(--brand-light);padding:.15rem .55rem;border-radius:6px;}
+.actions-row{display:flex;gap:.4rem;flex-wrap:wrap;}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:9px;
+  padding:.34rem .68rem;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.28rem;transition:all .18s ease;
+}
+.like-btn:hover,.fav-btn:hover{border-color:#a8c6e6;color:var(--brand-dark);}
+.like-btn.liked{background:#fde9e9;border-color:#e8a3a3;color:#b02a2a;}
+.fav-btn.faved{background:var(--accent-light);border-color:#e8b878;color:#a2621a;}
+
+/* 新闻列表 */
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem;}
+.news-list li{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.05rem;display:flex;gap:.8rem;align-items:flex-start;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.news-list li:hover{border-color:#b9d3ee;transform:translateX(3px);}
+.news-date{
+  flex:none;font-size:.78rem;font-weight:800;color:var(--brand);background:var(--brand-light);
+  border-radius:8px;padding:.3rem .55rem;white-space:nowrap;
+}
+.news-list h3{font-size:.98rem;margin:0 0 .2rem;color:var(--brand-dark);}
+.news-list p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* FAQ */
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7fbff;}
+.faq-q .icon{flex:none;color:var(--accent);font-size:1.1rem;transition:transform .2s ease;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.94rem;}
+.faq-item.open .faq-a{display:block;}
+
+/* CTA */
+.cta{
+  background:linear-gradient(125deg,#164678,#255d97);
+  color:#fff;border-radius:18px;padding:clamp(1.6rem,3vw,2.6rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.4rem;align-items:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.25rem,1.1rem + .9vw,1.8rem);}
+.cta p{margin:0;color:#d8e7f7;font-size:.95rem;}
+.cta .btn-primary{justify-self:start;}
+@media (max-width:760px){.cta{grid-template-columns:1fr;}}
+
+/* Footer */
+footer{
+  background:#132c45;color:#c6d8ea;padding:clamp(2rem,4vw,3rem) 0 1.2rem;font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+footer a{color:#b7cfe6;}
+footer a:hover{color:#ffc978;}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1rem;border-top:1px solid #2a4a6b;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#93aec7;
+}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;}}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#132c45;color:#fff;padding:.68rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:18px;bottom:22px;z-index:80;
+  width:46px;height:46px;border-radius:50%;border:1px solid #c6d9ec;
+  background:var(--surface);color:var(--brand-dark);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+.hidden{display:none !important;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>获利筹码底部长期不动指标公式</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起导航菜单">☰ 菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="页面主导航">
+      <a href="#concept">概念解析</a>
+      <a href="#formula">指标公式</a>
+      <a href="#params">参数说明</a>
+      <a href="#cases">复盘案例</a>
+      <a href="#news">动态资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>获利筹码底部长期不动指标公式</h1>
+        <p class="lead">把「获利盘比例」与「筹码锁定时间」放在同一根信号轴上，用可复现的通达信源码识别那些在底部区域长期不搬家的筹码。页面收录公式结构、参数取值、阈值设定与复盘记录，供量化研究者逐行验证。</p>
+        <div class="hero-badges">
+          <span class="badge">通达信 / 同花顺通用写法</span>
+          <span class="badge">WINNER + 时间窗口</span>
+          <span class="badge">含参数表与阈值</span>
+          <span class="badge">2026 年 12 月更新</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#formula">查看指标源码</a>
+          <a class="btn btn-ghost" href="#cases">浏览复盘案例</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>筹码不动指数 · 近 12 期</h2>
+        <div class="mini-chart" aria-hidden="true">
+          <span style="height:32%"></span>
+          <span style="height:48%"></span>
+          <span style="height:41%"></span>
+          <span style="height:57%"></span>
+          <span style="height:66%"></span>
+          <span style="height:60%"></span>
+          <span style="height:78%"></span>
+          <span style="height:71%"></span>
+          <span class="hot" style="height:88%"></span>
+          <span class="hot" style="height:82%"></span>
+          <span class="hot" style="height:95%"></span>
+          <span class="hot" style="height:90%"></span>
+        </div>
+        <p class="small">柱体越高代表底部筹码留存度越高，暖色为触发长期不动阈值区间。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">CONCEPT</span>
+        <h2>什么是「获利筹码底部长期不动」</h2>
+        <p>它描述的是筹码结构中的一种稳定状态：在价格靠近底部区间的位置，某一段成本的筹码经历较长周期后仍未发生大规模换手，获利盘比例黏在固定区间上下摩擦，既不快速冲高也不迅速清零。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="k">01 成本沉淀</span>
+          <h3>底部筹码的沉淀过程</h3>
+          <p>价格在低位横向整理时，成交密集区的成本线被反复确认，筹码峰逐渐收窄。获利筹码底部长期不动指标公式要做的第一件事，就是把这一段沉淀时间量化，而不是只看某一天的获利盘数值。</p>
+        </article>
+        <article class="card reveal">
+          <span class="k">02 状态识别</span>
+          <h3>长期不动的判定逻辑</h3>
+          <p>公式用时间窗口统计获利盘比例的波动标准差与最大偏离，当波动收窄到阈值以下且窗口长度达标，即认为筹码处于长期不动状态，输出锁定度读数。</p>
+        </article>
+        <article class="card reveal">
+          <span class="k">03 信号输出</span>
+          <h3>从状态到可用信号</h3>
+          <p>锁定度达到设定级别后，叠加价格站上成本上下沿、量能温和放大等条件，形成关注提示。指标只负责描述结构，买卖判断仍由使用者独立完成。</p>
+        </article>
+        <article class="card reveal">
+          <span class="k">04 有效性</span>
+          <h3>为什么关注这段筹码</h3>
+          <p>底部长期不动的筹码意味着持有者预期稳定，抛压释放相对充分。当价格重新上行，这类筹码往往成为上行途中的支撑带，也常被用来观察主力的持仓耐心。</p>
+        </article>
+        <article class="card reveal">
+          <span class="k">05 失效边界</span>
+          <h3>什么时候读数失真</h3>
+          <p>停牌复牌、重组预期、连续一字板以及极低成交量的标的，都会让获利盘比例长时间黏连。使用前先过滤流动性异常样本，避免把无交易误读为筹码锁定。</p>
+        </article>
+        <article class="card reveal">
+          <span class="k">06 组合视角</span>
+          <h3>与其他指标配合</h3>
+          <p>建议与成本集中度、换手率、均线粘合度联合观察。单一维度容易出现假信号，多维度互相印证后再决策，才是指标公式的正确用法。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formula">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FORMULA</span>
+        <h2>获利筹码底部长期不动指标公式源码</h2>
+        <p>下面是一段可直接粘贴到通达信公式管理器的示例源码。核心思路是：先计算获利盘比例，再将近 N 期内的极差与标准差压缩成波动系数，最后用时间条件加权，得到一条 0 至 100 的锁定度曲线。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>主指标公式</h3>
+          <div class="formula-box" id="formulaText">
+<span class="cmt">{ 获利筹码底部长期不动指标公式 }</span>
+<span class="cmt">{ 参数: N=60  M=0.06  L=20 }</span>
+WIN:=<span class="fn">WINNER</span>(C);
+<span class="cmt">{ 近 N 期获利盘比例的均值与极差 }</span>
+MAW:=<span class="fn">MA</span>(WIN,N);
+RG:=<span class="fn">HHV</span>(WIN,N)-<span class="fn">LLV</span>(WIN,N);
+STD:=<span class="fn">STD</span>(WIN,N);
+<span class="cmt">{ 波动压缩程度 }</span>
+COMPRESS:=<span class="num">1</span>-RG/M;
+LOCK:=<span class="fn">IF</span>(COMPRESS&gt;<span class="num">0</span>,COMPRESS,<span class="num">0</span>)*<span class="num">100</span>;
+<span class="cmt">{ 长期不动计数：连续 L 期波动小于阈值 }</span>
+STAY:=<span class="fn">COUNT</span>(RG&lt;M*MAW+<span class="num">0.001</span>,L)=L;
+<span class="cmt">{ 输出 }</span>
+筹码锁定度:LOCK,COLORFF9900,LINETHICK2;
+长期不动:STAY*LOCK,COLORRED,LINETHICK2;
+DRAWTEXT(STAY AND C&gt;<span class="fn">MA</span>(C,<span class="num">5</span>),LOCK*<span class="num">0.9</span>,<span class="fn">'底部不动'</span>),COLORYELLOW;
+          </div>
+          <div class="code-actions">
+            <button class="btn-mini" id="copyCode" type="button">复制源码</button>
+            <button class="btn-mini" id="shareCode" type="button">分享公式</button>
+            <button class="btn-mini" id="favCode" type="button">收藏公式</button>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>写法要点说明</h3>
+          <p>WINNER(C) 给出当前收盘价下的获利盘比例，这是整个公式的输入源。参数 N 控制统计窗口长度，M 控制波动极差的容忍上限，L 决定连续满足条件的最短天数。三者需要在不同标的上分别试算，不能用一套参数套用全部样本。</p>
+          <p style="margin-top:.8rem;">源码中先用极差 RG 判断获利盘是否在窄幅区间内来回摩擦，再用 COMPRESS 把「窄幅」折算成连续分值。当 RG 相对均值越小，COMPRESS 越接近 1，锁定度越接近 100。长期不动信号通过 COUNT 实现，逻辑是最近 L 个交易日内极差始终低于阈值。</p>
+          <p style="margin-top:.8rem;">最后一行 DRAWTEXT 仅在锁定状态且价格位于短期均线上方时标注文字提示，避免在下跌途中不断刷出信号。实际部署时建议把颜色与线宽按个人看盘习惯调整。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="params">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">PARAMETERS</span>
+        <h2>参数说明与阈值参考</h2>
+        <p>参数并不是固定答案，而是随标的波动特征变化的观测窗口。下表给出不同波动类型标的的参考取值，以及对应的锁定度区间含义。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>参数取值参考</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>参数</th><th>含义</th><th>参考范围</th><th>影响</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>N</td><td>获利盘统计窗口</td><td>40 ~ 120</td><td>越大越稳定，但反应越慢</td></tr>
+                <tr><td>M</td><td>极差容忍上限</td><td>0.03 ~ 0.10</td><td>越小越严格，信号越稀少</td></tr>
+                <tr><td>L</td><td>连续满足天数</td><td>10 ~ 30</td><td>决定「长期」的最小长度</td></tr>
+                <tr><td>K</td><td>均线确认周期</td><td>5 ~ 10</td><td>过滤下跌途中的伪信号</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>锁定度区间含义</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>锁定度</th><th>状态描述</th><th>典型场景</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0 ~ 30</td><td>筹码分散</td><td>获利盘大幅波动，换手活跃</td></tr>
+                <tr><td>30 ~ 60</td><td>逐步收敛</td><td>成交密集区开始形成</td></tr>
+                <tr><td>60 ~ 80</td><td>相对锁定</td><td>底部区间窄幅摩擦</td></tr>
+                <tr><td>80 ~ 100</td><td>长期不动</td><td>筹码滞留时间显著拉长</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">CASES</span>
+        <h2>复盘案例与标签筛选</h2>
+        <p>以下记录按标的波动类型分类，点击标签筛选，也可在搜索框输入关键字进行实时过滤。卡片可点赞、可收藏，状态会即时反馈。</p>
+      </div>
+      <div class="filter-bar reveal">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="low" type="button">低波动</button>
+        <button class="chip" data-filter="mid" type="button">中波动</button>
+        <button class="chip" data-filter="high" type="button">高波动</button>
+        <input class="search-input" id="caseSearch" type="search" placeholder="搜索标的、参数或结论关键字" aria-label="搜索复盘案例">
+      </div>
+      <p class="filter-count" id="caseCount" role="status" aria-live="polite"></p>
+
+      <div class="grid-3" id="caseGrid" style="margin-top:1rem;">
+        <article class="card case-card reveal" data-cat="low" data-keywords="低波动 银行 参数 N=120 M=0.03">
+          <span class="tag">低波动</span>
+          <h3>银行板块样本 · 百日磨底</h3>
+          <p>N 取 120、M 取 0.03 时，获利盘极差连续 22 期低于容忍度，锁定度稳定在 85 以上。价格在成本上沿附近反复确认，长期不动信号持续时间最长。</p>
+          <div class="case-meta">
+            <span class="tag">锁定度 87</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="126">👍 <span>126</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case-card reveal" data-cat="mid" data-keywords="中波动 消费 参数 N=60 M=0.06">
+          <span class="tag">中波动</span>
+          <h3>消费样本 · 箱体下沿</h3>
+          <p>N 取 60、M 取 0.06 较为合适。锁定度在 65 到 78 之间波动，长期不动条件在第 18 期触发，随后伴随温和放量突破箱体上沿。</p>
+          <div class="case-meta">
+            <span class="tag">锁定度 72</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="94">👍 <span>94</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case-card reveal" data-cat="high" data-keywords="高波动 题材 参数 N=40 M=0.10">
+          <span class="tag">高波动</span>
+          <h3>题材样本 · 快速换手</h3>
+          <p>波动大，需放宽 M 至 0.10、缩短 N 至 40。锁定度最高只到 68，长期不动条件难以稳定满足，提示该样本更适合用波动压缩初值做观察。</p>
+          <div class="case-meta">
+            <span class="tag">锁定度 61</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="58">👍 <span>58</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case-card reveal" data-cat="low" data-keywords="低波动 公用事业 参数 N=100 M=0.04">
+          <span class="tag">低波动</span>
+          <h3>公用事业样本 · 窄幅黏连</h3>
+          <p>成交清淡导致获利盘读数黏连，需要额外加入换手率下限过滤，否则会把无交易误判为筹码锁定。过滤后锁定度读数回到 79，信号质量明显提升。</p>
+          <div class="case-meta">
+            <span class="tag">锁定度 79</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="41">👍 <span>41</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case-card reveal" data-cat="mid" data-keywords="中波动 制造 参数 N=75 M=0.05">
+          <span class="tag">中波动</span>
+          <h3>制造样本 · 成本上移中</h3>
+          <p>成本峰缓慢上移过程中，锁定度由 82 回落至 63，说明底部筹码开始换手。此时虽未跌破长期不动阈值，但需降低对支撑强度的判断权重。</p>
+          <div class="case-meta">
+            <span class="tag">锁定度 63</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="77">👍 <span>77</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case-card reveal" data-cat="high" data-keywords="高波动 连板 参数 过滤">
+          <span class="tag">高波动</span>
+          <h3>连板样本 · 指标失效</h3>
+          <p>连续一字板期间获利盘比例长时间保持高位不动，产生大量伪锁定读数。案例结论：对涨跌停约束强的样本应先排除，再谈指标有效性。</p>
+          <div class="case-meta">
+            <span class="tag">失效样本</span>
+            <div class="actions-row">
+              <button class="like-btn" type="button" data-count="35">👍 <span>35</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">UPDATES</span>
+        <h2>公式动态与研究资讯</h2>
+        <p>围绕获利筹码底部长期不动指标公式的版本更新、参数研究与使用反馈，按时间倒序整理。</p>
+      </div>
+      <ul class="news-list">
+        <li class="reveal">
+          <span class="news-date">2026-12-01</span>
+          <div>
+            <h3>新增换手率下限过滤模块</h3>
+            <p>针对成交清淡标的的黏连问题，在长期不动判断中加入 20 日均换手率下限，减少无交易造成的误读。源码片段已并入主公式注释区。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="news-date">2026-11-18</span>
+          <div>
+            <h3>锁定度分级阈值复测结果公布</h3>
+            <p>在 6 类波动样本上复测 0 至 100 分级，确认 80 以上作为长期不动参考区间的区分度最高，60 至 80 更适合作为过渡观察带。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="news-date">2026-11-05</span>
+          <div>
+            <h3>参数组合网格实验说明</h3>
+            <p>对 N、M、L 三个参数做小范围网格实验，发现极差容忍上限 M 对信号数量的影响远大于窗口长度 N，收缩信号密度优先调 M。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="news-date">2026-10-22</span>
+          <div>
+            <h3>与成本集中度联合观察指南</h3>
+            <p>当锁定度处于 75 以上且成本集中度同步收窄时，底部筹码结构的稳定程度更高；单一指标走强而集中度发散，则需保持谨慎。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="news-date">2026-10-09</span>
+          <div>
+            <h3>通达信与同花顺写法差异对照</h3>
+            <p>差异集中在 STD 与 HHV 的返回值处理以及 DRAWTEXT 的坐标参数，跨平台迁移时需逐条核对，避免出现整段空白输出。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题解答</h2>
+        <p>关于公式写法、参数选择和读数解读的高频疑问，点击展开查看。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">获利筹码底部长期不动指标公式需要收费软件吗？<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">公式只依赖 WINNER、MA、HHV、LLV、STD、COUNT 等基础函数，主流行情终端均可编写。若平台缺少 WINNER 函数，可用筹码分布相关的等价函数替换，替换后需重新校准参数。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么我的锁定度长期接近 100？<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">通常有三种原因：标的成交量极低导致获利盘读数几乎不变；参数 M 设置过大让极差条件轻易满足；复权处理方式不一致造成数据跳变。建议先检查成交活跃度，再把 M 收紧到 0.05 以下观察读数变化。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">参数 N 应该怎样选择？<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">先用标的历史波动率粗分档：低波动样本取 100 至 120，中波动取 60 至 80，高波动取 40 至 50。窗口过短会放大噪声，过长会错过结构变化，建议在同一标的上做两到三组对比再定档。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">出现长期不动信号就能买入吗？<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">指标描述的是筹码结构状态，不是交易指令。信号只说明底部筹码滞留时间较长，是否参与需结合价格位置、量能变化与整体市场环境独立判断。任何单一指标都不具备预测能力。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">公式里的 DRAWTEXT 文字不显示怎么办？<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">检查文字坐标是否落在可见区间。当前的 LOCK*0.9 在锁定度很低时会贴近坐标轴底部，可把坐标改为固定值或使用条件判断，仅在高位区显示提示文字。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>把公式带回你的行情终端试一试</h2>
+          <p>页面全部内容围绕获利筹码底部长期不动指标公式整理，包含源码、参数表、复盘记录与动态更新。复制源码后建议先在模拟环境运行，确认输出曲线符合预期再投入实际观察。</p>
+        </div>
+        <button class="btn btn-primary" id="ctaCopy" type="button">一键复制公式</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>获利筹码底部长期不动指标公式</h3>
+        <p>一个专注于筹码结构与指标公式研究的资料站，持续整理获利筹码底部长期不动指标公式的通达信写法、参数研究与复盘记录，供量化研究者交叉验证。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#concept">概念解析</a></li>
+          <li><a href="#formula">指标公式</a></li>
+          <li><a href="#params">参数说明</a></li>
+          <li><a href="#cases">复盘案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>研究栏目</h3>
+        <ul>
+          <li><a href="#news">公式动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">使用建议</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 获利筹码研究室 · 内容仅供研究参考</span>
+      <span>页面更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 复制源码 */
+  function copyFormula(){
+    var text = document.getElementById('formulaText').innerText;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('指标公式源码已复制到剪贴板');
+      }).catch(function(){ showToast('复制失败，请手动选中源码'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('指标公式源码已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动选中源码'); }
+      document.body.removeChild(ta);
+    }
+    var btn = document.getElementById('copyCode');
+    btn.classList.add('done');
+    btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '复制源码'; }, 2000);
+  }
+  document.getElementById('copyCode').addEventListener('click', copyFormula);
+  document.getElementById('ctaCopy').addEventListener('click', copyFormula);
+
+  /* 分享提示 */
+  document.getElementById('shareCode').addEventListener('click', function(){
+    var btn = this;
+    btn.classList.add('on');
+    btn.textContent = '已生成分享提示 ✓';
+    showToast('链接已准备好，可分享给研究同伴');
+    setTimeout(function(){ btn.classList.remove('on'); btn.textContent = '分享公式'; }, 2000);
+  });
+
+  /* 收藏切换 */
+  var favCode = document.getElementById('favCode');
+  favCode.addEventListener('click', function(){
+    var on = favCode.classList.toggle('on');
+    favCode.textContent = on ? '★ 已收藏' : '收藏公式';
+    showToast(on ? '公式已加入收藏' : '已取消收藏');
+  });
+
+  /* 案例筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case-card'));
+  var search = document.getElementById('caseSearch');
+  var countEl = document.getElementById('caseCount');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cases.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var hay = (card.dataset.keywords + ' ' + card.innerText).toLowerCase();
+      var kwOk = !kw || hay.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.classList.toggle('hidden', !show);
+      if(show){ visible++; }
+    });
+    countEl.textContent = '共显示 ' + visible + ' 条复盘案例' + (kw ? '（关键字：' + search.value.trim() + '）' : '');
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(btn.dataset.count, 10);
+      if(btn.classList.contains('liked')){
+        n -= 1;
+        btn.classList.remove('liked');
+      } else {
+        n += 1;
+        btn.classList.add('liked');
+        showToast('感谢点赞，已记录你的反馈');
+      }
+      btn.dataset.count = n;
+      span.textContent = n;
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('faved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '案例已收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#primaryNav a'));
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', (a.getAttribute('href') === '#' + id) ? 'true' : 'false');
+            if(a.getAttribute('href') === '#' + id){ a.style.background = 'var(--brand-light)'; }
+            else { a.style.background = ''; }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
